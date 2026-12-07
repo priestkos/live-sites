@@ -651,32 +651,36 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
     }).catch(() => {});
 
   /* roll call: ping every site; the loader counter is the real progress */
-  let done = 0, up = 0;
+  let done = 0, up = 0, unknown = 0;
   const status = $('#status'), upc = $('#upc');
   const pulse = $('#pulse'), pulseText = $('#pulseText');
   function paintPulse() {
     if (done < N) return;
     pulse.classList.toggle('live', up > 0);
-    pulseText.innerHTML = `<b>${up} of ${N}</b> answering right now &nbsp;·&nbsp; newest push ${rel(newest())}`;
+    pulseText.textContent = `${up} of ${N} answering right now · ${unknown} unknown · newest push ${rel(newest())}`;
   }
-  /* shortcut: no-cors resolves for any HTTP answer, so a 404/500 or captive portal still counts as live; ping a CORS /health if real status matters */
+  // Only a readable HTTP response can establish a status; CORS and network
+  // failures are indistinguishable and must not be reported as outages.
   const ping = async url => {
     const c = new AbortController(), to = setTimeout(() => c.abort(), 8000), t0 = performance.now();
-    try { await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: c.signal }); return Math.round(performance.now() - t0); }
-    catch { return null; } finally { clearTimeout(to); }
+    try {
+      const response = await fetch(url, { cache: 'no-store', signal: c.signal });
+      return response.ok ? { state: 'up', ms: Math.round(performance.now() - t0) }
+                         : { state: 'down', status: response.status };
+    } catch { return { state: 'unknown' }; } finally { clearTimeout(to); }
   };
   projects.forEach((p, i) => {
-    ping(p.dataset.url).then(ms => {
-      done++; if (ms != null) up++;
+    ping(p.dataset.url).then(result => {
+      done++; if (result.state === 'up') up++; if (result.state === 'unknown') unknown++;
       const li = $(`#roll li[data-k="${p.dataset.k}"]`), st = $('[data-f=state]', p), cap = $('[data-f=ms]', p);
-      li.classList.add(ms != null ? 'up' : 'down');
-      $('span', li).textContent = ms != null ? ms + ' ms' : 'no answer';
-      st.className = 'state ' + (ms != null ? 'up' : 'down');
-      st.textContent = ms != null ? `Live, ${ms} ms` : 'Not answering';
-      cap.textContent = ms != null ? `Live · ${ms} ms` : 'No answer';
-      if (ms != null) plateEls[i].classList.add('up');
+      li.classList.add(result.state);
+      $('span', li).textContent = result.state === 'up' ? result.ms + ' ms' : result.state === 'down' ? `HTTP ${result.status}` : 'unknown';
+      st.className = 'state ' + result.state;
+      st.textContent = result.state === 'up' ? `Live, ${result.ms} ms` : result.state === 'down' ? `HTTP ${result.status}` : 'Status unknown';
+      cap.textContent = result.state === 'up' ? `Live · ${result.ms} ms` : result.state === 'down' ? `HTTP ${result.status}` : 'Status unknown';
+      if (result.state === 'up') plateEls[i].classList.add('up');
       upc.textContent = up;
-      status.textContent = done < N ? `Checked ${done} of ${N}` : `${up} of ${N} answering`;
+      status.textContent = done < N ? `Checked ${done} of ${N}` : `${up} of ${N} answering · ${unknown} unknown`;
       paintPulse();
     });
   });
