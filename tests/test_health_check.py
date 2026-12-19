@@ -71,7 +71,7 @@ def closed_port():
 
 
 class StateParser(HTMLParser):
-    """Collect per-project state and the hero pulse after the page ran."""
+    """Collect per-project state after the page ran."""
 
     def __init__(self):
         super().__init__()
@@ -83,9 +83,6 @@ class StateParser(HTMLParser):
         if a.get('data-f') == 'state':
             self.states.append({'cls': (a.get('class') or '').split(), 'text': ''})
             self._cur = ('state', self.states[-1])
-        elif a.get('id') == 'pulseText':
-            self.text[a['id']] = ''
-            self._cur = ('id', a['id'])
 
     def handle_endtag(self, tag):
         if self._cur and tag in ('span', 'b', 'p', 'div', 'dd'):
@@ -164,11 +161,9 @@ class HealthCheckBrowserTest(unittest.TestCase):
                     code = {'err-cors': '500', 'missing-cors': '404'}[scen]
                     self.assertIn(code, st['text'])
 
-    def test_counters_only_count_confirmed_live_sites(self):
-        live = SCENARIOS.count('ok-cors')
-        unknown = sum(EXPECT[s] == 'unknown' for s in SCENARIOS)
-        self.assertIn(f'{live} of {len(SCENARIOS)} answering', self.parsed.text['pulseText'])
-        self.assertIn(f'{unknown} unknown', self.parsed.text['pulseText'])
+    def test_only_confirmed_sites_read_live(self):
+        live = sum(st['text'].startswith('Live, ') for st in self.parsed.states)
+        self.assertEqual(live, SCENARIOS.count('ok-cors'))
 
 
 if __name__ == '__main__':

@@ -39,33 +39,16 @@ header.top a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;w
 header.top a:hover::after,header.top a:focus-visible::after{transform:scaleX(1)}
 #progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:30}
 
-.hero{min-height:100svh;padding:140px var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:flex-end}
-.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.03em;font-size:clamp(64px,15.5vw,260px)}
+.hero{padding:96px var(--pad) 0}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.03em;font-size:clamp(52px,8.5vw,136px)}
 .hero h1 span{display:block;overflow:hidden;padding-top:.04em}
 .hero h1 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s var(--ease)}
 body.in .hero h1 span i{transform:none}
 .hero h1 span:nth-child(2) i{transition-delay:.12s;-webkit-text-stroke:2px var(--ink);color:transparent}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:40px;flex-wrap:wrap}
-.hero-row .say{max-width:46ch;font-size:17px;color:#d3d5d7}
-.hero-row .say b{color:var(--ink);font-weight:700}
-.pulse{display:flex;align-items:center;gap:14px;margin-top:18px;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
-.pulse i{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none;position:relative}
-.pulse.live i{background:var(--ok)}
-.pulse.live i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ok);animation:ping 2.2s ease-out infinite}
-@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.8);opacity:0}}
-.pulse b{color:var(--accent);font-weight:700}
-.scrollcue{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:13px;display:flex;align-items:center;gap:14px;text-decoration:none}
-.scrollcue::after{content:"";width:1px;height:56px;background:var(--ink);animation:cue 2s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
-.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(22px,3vw,40px);letter-spacing:-.01em}
-.marquee div{display:inline-block;animation:slide 46s linear infinite;padding-right:2ch}
-.marquee:hover div{animation-play-state:paused}
-.marquee em{font-style:normal;color:var(--accent);margin:0 1.2ch}
-@keyframes slide{to{transform:translateX(-50%)}}
 
-.work-head{padding:clamp(56px,7vw,110px) var(--pad) 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.work-head h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,104px);line-height:.9;letter-spacing:-.02em}
+.work-head{padding:clamp(18px,2.4vw,36px) var(--pad) 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.work-head h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,56px);line-height:.9;letter-spacing:-.02em}
 .work-head span{font-family:var(--display);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;font-size:13px}
 
 .project{display:grid;grid-template-columns:minmax(220px,.7fr) 2fr;gap:clamp(20px,4vw,64px);padding:clamp(26px,3.2vw,44px) var(--pad);border-top:1px solid var(--line);scroll-margin-top:40px}
@@ -157,7 +140,7 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
 }
 @media (max-width:420px){
   .rail dl{flex-basis:100%}
-  .hero h1{font-size:24vw}
+  .hero h1{font-size:17vw}
   header.top{font-size:12px;letter-spacing:.1em}
   header.top nav{gap:12px}
   .hero h1 span:nth-child(2) i{-webkit-text-stroke-width:1.5px}
@@ -181,88 +164,76 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
 <main id="top">
   <section class="hero">
     <h1 aria-label="Live sites"><span><i>Live</i></span><span><i>Sites</i></span></h1>
-    <div class="hero-row">
-      <div>
-        <p class="say">Five sites by <b>priestkos</b>: a character, two free-model directories, a stamp album of Grok apps and a collection of browser-based playgrounds.</p>
-        <p class="pulse" id="pulse"><i></i><span id="pulseText">Five sites across GitHub Pages and Cloudflare Pages</span></p>
-      </div>
-      <a class="scrollcue" href="#work">Scroll</a>
-    </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div>
-    kosmos14.date<em>✦</em>freemodels.kosmos14.date<em>✦</em>freeapis.kosmos14.date<em>✦</em>stamp.kosmos14.date<em>✦</em>priestkos-cool-tech.pages.dev<em>✦</em>
-    kosmos14.date<em>✦</em>freemodels.kosmos14.date<em>✦</em>freeapis.kosmos14.date<em>✦</em>stamp.kosmos14.date<em>✦</em>priestkos-cool-tech.pages.dev<em>✦</em>
-  </div></div>
-
-  <div class="work-head" id="work"><h2>Published<br>sites</h2><span>5 sites / Sep–Nov 2026</span></div>
+  <div class="work-head" id="work"><h2>Published sites</h2><span>5 sites / Sep–Nov 2026</span></div>
 
   <!-- 01 -->
-  <article class="project" id="awesome-free-llm-apis" data-k="awesome-free-llm-apis" data-url="https://freeapis.kosmos14.date/" data-push="2026-11-04T16:54:39Z">
+  <article class="project" id="awesome-free-llm-apis" data-k="awesome-free-llm-apis" data-url="https://freeapis.kosmos14.date/" data-push="2026-12-15T05:47:51Z">
     <div class="rail">
       <div class="num">01</div>
       <dl>
         <div><dt>Status</dt><dd><span class="state" data-f="state">Not checked</span></dd></div>
-        <div><dt>Last push</dt><dd data-f="push">4 Nov 2026</dd></div>
+        <div><dt>Last push</dt><dd data-f="push">15 Dec 2026</dd></div>
         <div><dt>Live since</dt><dd>17 Oct 2026</dd></div>
-        <div><dt>Commits</dt><dd>11</dd></div>
-        <div><dt>Ships by</dt><dd>Branch main, weekly refresh</dd></div>
-        <div><dt>Stack</dt><dd><ul class="chips"><li>HTML</li><li>Python</li></ul></dd></div>
+        <div><dt>Commits</dt><dd>34</dd></div>
+        <div><dt>Ships by</dt><dd>Branch main, refreshed every Monday</dd></div>
+        <div><dt>Stack</dt><dd><ul class="chips"><li>HTML</li><li>Python</li><li>CSS</li></ul></dd></div>
       </dl>
     </div>
     <div class="body reveal">
       <h3>Free LLM APIs</h3>
-      <p class="lede">Every LLM API with a free tier that stays free</p>
-      <p>A directory of LLM APIs with permanent free tiers for text inference. Every provider is a collapsible card, each base URL copies in one click, and every link goes straight to that provider's API key page. All endpoints are OpenAI SDK-compatible unless a card says otherwise.</p>
-      <p>The content is mirrored verbatim from <strong>mnfst/awesome-free-llm-apis</strong> (CC0-1.0); a scheduled workflow refreshes it once a week and Pages serves it straight from main.</p>
-      <p class="sub">Pages inside</p>
-      <nav class="inside" aria-label="Pages inside Free LLM APIs"><a href="https://freeapis.kosmos14.date/">One page, every provider</a></nav>
+      <p class="lede">18 LLM APIs whose free tier stays free</p>
+      <p>A field guide to LLM APIs with permanent free tiers for text inference: <strong>18 providers and 84 model rows</strong>, split into four provider APIs run by the labs that train the models and fourteen inference providers that host open-weight ones. Each provider is a numbered card with its base URL and a link to its API key page; filter by kind, search, or open every card at once.</p>
+      <p>The content is synced from <strong>mnfst/awesome-free-llm-apis</strong> (CC0-1.0) every Monday at 09:00 UTC, and closes on a glossary of rate-limit terms and how to add a missing free tier.</p>
+      <p class="sub">Sections inside</p>
+      <nav class="inside" aria-label="Sections inside Free LLM APIs"><a href="https://freeapis.kosmos14.date/#provider-apis">Provider APIs</a><a href="https://freeapis.kosmos14.date/#inference-providers">Inference providers</a><a href="https://freeapis.kosmos14.date/#glossary">Glossary</a><a href="https://freeapis.kosmos14.date/#contributing">Contributing</a></nav>
       <div class="acts"><a class="visit" href="https://freeapis.kosmos14.date/">Visit Free LLM APIs <span aria-hidden="true">↗</span></a><a class="visit alt" href="https://github.com/priestkos/awesome-free-llm-apis">Source</a></div>
     </div>
   </article>
 
   <!-- 02 -->
-  <article class="project" id="kosmos" data-k="kosmos" data-url="https://www.kosmos14.date/" data-push="2026-11-04T14:40:24Z">
+  <article class="project" id="kosmos" data-k="kosmos" data-url="https://www.kosmos14.date/" data-push="2026-12-19T13:23:24Z">
     <div class="rail">
       <div class="num">02</div>
       <dl>
         <div><dt>Status</dt><dd><span class="state" data-f="state">Not checked</span></dd></div>
-        <div><dt>Last push</dt><dd data-f="push">4 Nov 2026</dd></div>
+        <div><dt>Last push</dt><dd data-f="push">19 Dec 2026</dd></div>
         <div><dt>Live since</dt><dd>16 Sep 2026</dd></div>
-        <div><dt>Commits</dt><dd>73</dd></div>
+        <div><dt>Commits</dt><dd>117</dd></div>
         <div><dt>Ships by</dt><dd>Branch main, daily build</dd></div>
-        <div><dt>Stack</dt><dd><ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></dd></div>
+        <div><dt>Stack</dt><dd><ul class="chips"><li>CSS</li><li>HTML</li><li>JavaScript</li><li>Python</li></ul></dd></div>
       </dl>
     </div>
     <div class="body reveal">
       <h3>K'os Mos</h3>
-      <p class="lede">The Crimson Kitsune, a bard and mercenary</p>
-      <p>The character page for K'os Mos in Final Fantasy XIV: courtesan, mercenary and bard, whose melodies carry as easily through chaotic frontlines as through dim, silk-draped parlours. She plays on <strong>Balmung and Tonberry</strong>, and the page says how to find her in game.</p>
-      <p>It is the oldest site here and the apex of kosmos14.date, the domain the model hub, the API directory and the stamp album live under. A daily build keeps it current, and visitors confirm they are 18 or older on the way in.</p>
-      <p class="sub">Chapters inside</p>
-      <nav class="inside" aria-label="Chapters inside K'os Mos"><a href="https://www.kosmos14.date/">Prologue</a><a href="https://www.kosmos14.date/">Dossier</a><a href="https://www.kosmos14.date/">Traits</a><a href="https://www.kosmos14.date/">Archive</a><a href="https://www.kosmos14.date/">Links</a></nav>
+      <p class="lede">紅蓮の妖狐, the Crimson Kitsune: courtesan, mercenary and bard</p>
+      <p>The character page for K'os Mos in Final Fantasy XIV, now a single character card: her name, her two homeworlds <strong>Balmung and Tonberry</strong>, and a gallery of eleven portraits that opens into a full-screen lightbox. A clock in the corner keeps Eorzea time.</p>
+      <p>A Links menu leads on to The Succubus Den, her F-List profile and her BDSM alignment. It is the apex of kosmos14.date, rebuilt daily, and visitors confirm they are 18 or older on the way in.</p>
+      <p class="sub">On the card</p>
+      <nav class="inside" aria-label="On the K'os Mos card"><span>Character card</span><span>Gallery of 11</span><span>Lightbox</span><span>Eorzea time</span><span>Links menu</span></nav>
       <div class="acts"><a class="visit" href="https://www.kosmos14.date/">Visit K'os Mos <span aria-hidden="true">↗</span></a><a class="visit alt" href="https://github.com/priestkos/kosmos">Source</a></div>
     </div>
   </article>
 
   <!-- 03 -->
-  <article class="project" id="free-models-hub" data-k="free-models-hub" data-url="https://freemodels.kosmos14.date/" data-push="2026-11-04T13:37:48Z">
+  <article class="project" id="free-models-hub" data-k="free-models-hub" data-url="https://freemodels.kosmos14.date/" data-push="2026-12-19T11:20:53Z">
     <div class="rail">
       <div class="num">03</div>
       <dl>
         <div><dt>Status</dt><dd><span class="state" data-f="state">Not checked</span></dd></div>
-        <div><dt>Last push</dt><dd data-f="push">4 Nov 2026</dd></div>
+        <div><dt>Last push</dt><dd data-f="push">19 Dec 2026</dd></div>
         <div><dt>Live since</dt><dd>10 Oct 2026</dd></div>
-        <div><dt>Commits</dt><dd>33</dd></div>
+        <div><dt>Commits</dt><dd>106</dd></div>
         <div><dt>Ships by</dt><dd>Actions, “Deploy to GitHub Pages”</dd></div>
-        <div><dt>Stack</dt><dd><ul class="chips"><li>CSS</li><li>JavaScript</li><li>HTML</li></ul></dd></div>
+        <div><dt>Stack</dt><dd><ul class="chips"><li>JavaScript</li><li>CSS</li><li>HTML</li></ul></dd></div>
       </dl>
     </div>
     <div class="body reveal">
       <h3>Free Models Hub</h3>
-      <p class="lede">Four catalogs of free models, zero cost</p>
-      <p>One hub for four free-model catalogs: <strong>OpenRouter, OpenCode, Nous Portal and Command Code</strong>. Every model listed is priced at $0, the catalogs are refreshed daily, and the stealth models being served right now get a page of their own.</p>
-      <p>Each catalog is its own static page under the one subdomain, deployed by a GitHub Actions workflow.</p>
+      <p class="lede">Every model you can call for free, in four catalogs</p>
+      <p>One hub for the free models of <strong>OpenRouter, OpenCode, the Nous Portal and Command Code</strong>, each catalog rebuilt from its provider's live API every day. On 19 December it listed 37 free models: 18 on OpenRouter, 14 on OpenCode, 4 on Command Code and 1 on the Nous Portal.</p>
+      <p>A Stealth page gathers every stealth model being served across the four providers right now. A daily GitHub Actions job pulls the lists, commits them back and deploys the site.</p>
       <p class="sub">Pages inside</p>
       <nav class="inside" aria-label="Pages inside Free Models Hub"><a href="https://freemodels.kosmos14.date/stealth/">Stealth models</a><a href="https://freemodels.kosmos14.date/openrouter/">OpenRouter</a><a href="https://freemodels.kosmos14.date/opencode/">OpenCode</a><a href="https://freemodels.kosmos14.date/nous-portal/">Nous Portal</a><a href="https://freemodels.kosmos14.date/commandcode/">Command Code</a></nav>
       <div class="acts"><a class="visit" href="https://freemodels.kosmos14.date/">Visit Free Models Hub <span aria-hidden="true">↗</span></a><a class="visit alt" href="https://github.com/priestkos/free-models-hub">Source</a></div>
@@ -270,48 +241,48 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   </article>
 
   <!-- 04 -->
-  <article class="project" id="tiny-apps-perforated" data-k="tiny-apps-perforated" data-url="https://stamp.kosmos14.date/" data-push="2026-11-05T14:22:24Z">
+  <article class="project" id="tiny-apps-perforated" data-k="tiny-apps-perforated" data-url="https://stamp.kosmos14.date/" data-push="2026-12-08T09:05:02Z">
     <div class="rail">
       <div class="num">04</div>
       <dl>
         <div><dt>Status</dt><dd><span class="state" data-f="state">Not checked</span></dd></div>
-        <div><dt>Last push</dt><dd data-f="push">5 Nov 2026</dd></div>
+        <div><dt>Last push</dt><dd data-f="push">8 Dec 2026</dd></div>
         <div><dt>Live since</dt><dd>5 Nov 2026</dd></div>
-        <div><dt>Commits</dt><dd>1</dd></div>
+        <div><dt>Commits</dt><dd>14</dd></div>
         <div><dt>Ships by</dt><dd>Branch main</dd></div>
-        <div><dt>Stack</dt><dd><ul class="chips"><li>HTML</li><li>Python</li></ul></dd></div>
+        <div><dt>Stack</dt><dd><ul class="chips"><li>HTML</li><li>Python</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
       </dl>
     </div>
     <div class="body reveal">
       <h3>Tiny Apps, Perforated</h3>
       <p class="lede">A stamp album of 59 small grok.me apps</p>
-      <p>Every Grok app pressed onto a perforated stamp, filed in eight sets: <strong>games, instruments, physics and flocks, mathematics, charts and atlases, desk tools, drawing and showcases</strong>. Lift a stamp from the album to read its plaque, then post yourself to the app.</p>
-      <p>Each visit pings every app and franks a postmark on the ones that answer, carrying the time each took. A Python script builds the page from its sets and the stamps' screenshots, and Pages serves it straight from main.</p>
+      <p>Fifty-nine Grok apps, each pressed onto a perforated stamp and filed in eight sets: <strong>playable, instruments, physics and flocks, mathematics, charts and atlases, desk tools, draw and pose, and showcases</strong>. Lift a stamp to read its plaque, then post yourself to the app.</p>
+      <p>Every visit pings each app and franks its stamp with the time it took to answer, or marks it with the HTTP error or outage it returned instead.</p>
       <p class="sub">Sets inside</p>
-      <nav class="inside" aria-label="Sets inside Tiny Apps, Perforated"><a href="https://stamp.kosmos14.date/#playable">Playable</a><a href="https://stamp.kosmos14.date/#instruments">Instruments</a><a href="https://stamp.kosmos14.date/#physics">Physics &amp; flocks</a><a href="https://stamp.kosmos14.date/#mathematics">Mathematics</a><a href="https://stamp.kosmos14.date/#atlases">Charts &amp; atlases</a><a href="https://stamp.kosmos14.date/#desk">Desk tools</a><a href="https://stamp.kosmos14.date/#draw">Draw &amp; pose</a><a href="https://stamp.kosmos14.date/#showcases">Showcases</a></nav>
+      <nav class="inside" aria-label="Sets inside Tiny Apps, Perforated"><a href="https://stamp.kosmos14.date/#playable">Playable 10</a><a href="https://stamp.kosmos14.date/#instruments">Instruments 6</a><a href="https://stamp.kosmos14.date/#physics">Physics &amp; flocks 11</a><a href="https://stamp.kosmos14.date/#mathematics">Mathematics 7</a><a href="https://stamp.kosmos14.date/#atlases">Charts &amp; atlases 5</a><a href="https://stamp.kosmos14.date/#desk">Desk tools 10</a><a href="https://stamp.kosmos14.date/#draw">Draw &amp; pose 6</a><a href="https://stamp.kosmos14.date/#showcases">Showcases 4</a></nav>
       <div class="acts"><a class="visit" href="https://stamp.kosmos14.date/">Visit Tiny Apps <span aria-hidden="true">↗</span></a><a class="visit alt" href="https://github.com/priestkos/tiny-apps-perforated">Source</a></div>
     </div>
   </article>
 
   <!-- 05 -->
-  <article class="project" id="cool-tech" data-k="cool-tech" data-url="https://priestkos-cool-tech.pages.dev/" data-push="2026-11-06T04:45:36Z">
+  <article class="project" id="cool-tech" data-k="cool-tech" data-url="https://priestkos-cool-tech.pages.dev/" data-push="2026-12-19T10:07:06Z">
     <div class="rail">
       <div class="num">05</div>
       <dl>
         <div><dt>Status</dt><dd><span class="state" data-f="state">Not checked</span></dd></div>
-        <div><dt>Last push</dt><dd data-f="push">6 Nov 2026</dd></div>
+        <div><dt>Last push</dt><dd data-f="push">19 Dec 2026</dd></div>
         <div><dt>Host</dt><dd>Cloudflare Pages</dd></div>
         <div><dt>Ships by</dt><dd>Static deployment</dd></div>
-        <div><dt>Stack</dt><dd><ul class="chips"><li>HTML</li><li>JavaScript</li><li>React</li></ul></dd></div>
+        <div><dt>Stack</dt><dd><ul class="chips"><li>GLSL</li><li>TypeScript</li><li>JavaScript</li></ul></dd></div>
       </dl>
     </div>
     <div class="body reveal">
       <h3>Cool Tech Playgrounds</h3>
-      <p class="lede">26 browser-based demos in one collection</p>
-      <p>Explore creative tools, diagrams, visual experiments and other small browser-based playgrounds. Some use public feeds, embedded editors or browser graphics APIs.</p>
-      <p>The static collection is hosted on Cloudflare Pages. Seven backend-dependent apps remain unpublished; no paid backend or model is enabled.</p>
+      <p class="lede">84 browser-based demos in one collection</p>
+      <p>An A to Z of <strong>84 labs</strong>: agent dashboards and mascots, diagram and chart studios, shader, lighting and ocean scenes, liquid-glass and cloth materials, sound boards, terrain and city generators. Some use public feeds, embedded editors or browser graphics APIs.</p>
+      <p>The whole collection is static and hosted on Cloudflare Pages; no paid backend or model is enabled.</p>
       <p class="sub">Explore</p>
-      <nav class="inside" aria-label="Cool Tech Playgrounds"><a href="https://priestkos-cool-tech.pages.dev/">All playgrounds</a><a href="https://priestkos-cool-tech.pages.dev/#not-yet-deployed">Not yet deployed</a></nav>
+      <nav class="inside" aria-label="Cool Tech Playgrounds"><a href="https://priestkos-cool-tech.pages.dev/">All 84 playgrounds</a></nav>
       <div class="acts"><a class="visit" href="https://priestkos-cool-tech.pages.dev/">Visit Cool Tech <span aria-hidden="true">↗</span></a><a class="visit alt" href="https://github.com/priestkos/cool-tech">Source</a></div>
     </div>
   </article>
@@ -418,24 +389,16 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   const paintPush = () => projects.forEach(p => { $('[data-f=push]', p).textContent = rel(p.dataset.push); });
   paintPush();
 
-  /* newest push across the set, from GitHub (falls back to the baked dates) */
-  const newest = () => projects.map(p => p.dataset.push).sort().pop();
+  /* latest push per site, from GitHub (falls back to the baked dates) */
   fetch('https://api.github.com/users/priestkos/repos?per_page=100&sort=pushed')
     .then(r => r.ok ? r.json() : [])
     .then(list => {
       const m = Object.fromEntries(list.map(r => [r.name, r.pushed_at]));
       projects.forEach(p => { if (m[p.dataset.k]) p.dataset.push = m[p.dataset.k]; });
-      paintPush(); paintPulse();
+      paintPush();
     }).catch(() => {});
 
-  /* roll call: ping every site; each project's status and the hero pulse show the result */
-  let done = 0, up = 0, unknown = 0;
-  const pulse = $('#pulse'), pulseText = $('#pulseText');
-  function paintPulse() {
-    if (done < N) return;
-    pulse.classList.toggle('live', up > 0);
-    pulseText.textContent = `${up} of ${N} answering right now · ${unknown} unknown · newest push ${rel(newest())}`;
-  }
+  /* roll call: ping every site; each project's Status line shows the result */
   // Only a readable HTTP response can establish a status; CORS and network
   // failures are indistinguishable and must not be reported as outages.
   const ping = async url => {
@@ -448,11 +411,9 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   };
   projects.forEach((p, i) => {
     ping(p.dataset.url).then(result => {
-      done++; if (result.state === 'up') up++; if (result.state === 'unknown') unknown++;
       const st = $('[data-f=state]', p);
       st.className = 'state ' + result.state;
       st.textContent = result.state === 'up' ? `Live, ${result.ms} ms` : result.state === 'down' ? `HTTP ${result.status}` : 'Status unknown';
-      paintPulse();
     });
   });
 
