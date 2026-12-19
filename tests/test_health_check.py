@@ -1,4 +1,4 @@
-"""Roll-call health check, exercised in a real headless Chromium.
+"""Per-project health check, exercised in a real headless Chromium.
 
 The page is served from one local origin and every site's data-url is pointed
 at a second local origin (cross-origin, like the real sites), whose paths act
@@ -27,8 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHROMIUM = next((shutil.which(b) for b in ('chromium', 'chromium-browser', 'google-chrome') if shutil.which(b)), None)
 
-# one scenario per project, in page order (6 projects)
-SCENARIOS = ['ok-cors', 'err-cors', 'missing-cors', 'ok-nocors', 'refused', 'hang']
+# one scenario per project, in page order (5 projects)
+SCENARIOS = ['ok-cors', 'err-cors', 'ok-nocors', 'refused', 'hang']
 EXPECT = {'ok-cors': 'up', 'err-cors': 'down', 'missing-cors': 'down', 'ok-nocors': 'unknown',
           'err-nocors': 'unknown', 'refused': 'unknown', 'hang': 'unknown'}
 
@@ -71,41 +71,31 @@ def closed_port():
 
 
 class StateParser(HTMLParser):
-    """Collect roll-call items and per-project state/caption after the page ran."""
+    """Collect per-project state and the hero pulse after the page ran."""
 
     def __init__(self):
         super().__init__()
-        self.roll, self.states, self.caps, self.text = [], [], [], {}
+        self.states, self.text = [], {}
         self._cur = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == 'li' and 'data-k' in a:
-            self.roll.append({'k': a['data-k'], 'cls': (a.get('class') or '').split(), 'span': ''})
-            self._cur = ('roll', self.roll[-1])
-        elif a.get('data-f') == 'state':
+        if a.get('data-f') == 'state':
             self.states.append({'cls': (a.get('class') or '').split(), 'text': ''})
             self._cur = ('state', self.states[-1])
-        elif a.get('data-f') == 'ms':
-            self.caps.append({'text': ''})
-            self._cur = ('cap', self.caps[-1])
-        elif a.get('id') in ('status', 'upc', 'pulseText'):
+        elif a.get('id') == 'pulseText':
             self.text[a['id']] = ''
             self._cur = ('id', a['id'])
 
     def handle_endtag(self, tag):
-        if self._cur and self._cur[0] != 'roll' and tag in ('span', 'b', 'p', 'div', 'dd'):
-            self._cur = None
-        elif self._cur and self._cur[0] == 'roll' and tag == 'li':
+        if self._cur and tag in ('span', 'b', 'p', 'div', 'dd'):
             self._cur = None
 
     def handle_data(self, data):
         if not self._cur:
             return
         kind, ref = self._cur
-        if kind == 'roll':
-            ref['span'] += data
-        elif kind == 'id':
+        if kind == 'id':
             self.text[ref] += data
         else:
             ref['text'] += data
@@ -153,28 +143,22 @@ class HealthCheckBrowserTest(unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def test_dom_was_dumped(self):
-        self.assertEqual(len(self.parsed.roll), len(SCENARIOS))
         self.assertEqual(len(self.parsed.states), len(SCENARIOS))
 
     def test_each_case_is_classified_by_what_the_browser_can_actually_see(self):
-        for scen, li, st, cap in zip(SCENARIOS, self.parsed.roll, self.parsed.states, self.parsed.caps):
+        for scen, st in zip(SCENARIOS, self.parsed.states):
             want = EXPECT[scen]
-            with self.subTest(scenario=scen, site=li['k']):
-                self.assertIn(want, li['cls'])
+            with self.subTest(scenario=scen):
                 self.assertIn(want, st['cls'])
                 for other in {'up', 'down', 'unknown'} - {want}:
-                    self.assertNotIn(other, li['cls'])
                     self.assertNotIn(other, st['cls'])
                 if want == 'up':
                     self.assertRegex(st['text'], r'^Live, \d+ ms$')
-                    self.assertRegex(cap['text'], r'^Live · \d+ ms$')
                 else:
                     self.assertNotIn('Live', st['text'])
-                    self.assertNotIn('Live', cap['text'])
                 if want == 'unknown':
                     # an unreadable result is neither an answer nor an outage
                     self.assertNotIn('Not answering', st['text'])
-                    self.assertNotIn('no answer', li['span'])
                     self.assertIn('unknown', st['text'].lower())
                 if want == 'down':
                     code = {'err-cors': '500', 'missing-cors': '404'}[scen]
@@ -183,9 +167,8 @@ class HealthCheckBrowserTest(unittest.TestCase):
     def test_counters_only_count_confirmed_live_sites(self):
         live = SCENARIOS.count('ok-cors')
         unknown = sum(EXPECT[s] == 'unknown' for s in SCENARIOS)
-        self.assertEqual(self.parsed.text['upc'].strip(), str(live))
-        self.assertIn(f'{live} of {len(SCENARIOS)} answering', self.parsed.text['status'])
-        self.assertIn(f'{unknown} unknown', self.parsed.text['status'])
+        self.assertIn(f'{live} of {len(SCENARIOS)} answering', self.parsed.text['pulseText'])
+        self.assertIn(f'{unknown} unknown', self.parsed.text['pulseText'])
 
 
 if __name__ == '__main__':

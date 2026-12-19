@@ -24,19 +24,15 @@ class IndexParser(HTMLParser):
 
 
 class CoolTechIndexTest(unittest.TestCase):
-    def test_cool_tech_is_a_project_with_a_roll_call_link_and_screenshot(self):
+    def test_cool_tech_is_a_project_with_its_links(self):
         root = Path(__file__).resolve().parents[1]
         parser = IndexParser()
         parser.feed((root / 'index.html').read_text(encoding='utf-8'))
         projects = [p for p in parser.projects if p.get('data-k') == 'cool-tech']
         self.assertEqual(len(projects), 1)
         self.assertEqual(projects[0].get('data-url'), 'https://priestkos-cool-tech.pages.dev/')
-        self.assertEqual(parser.roll.count('cool-tech'), 1)
         self.assertIn('https://priestkos-cool-tech.pages.dev/', parser.links)
         self.assertIn('https://github.com/priestkos/cool-tech', parser.links)
-        self.assertIn('shots/cool-tech.jpg', parser.images)
-        self.assertTrue((root / 'shots/cool-tech.jpg').is_file())
-        self.assertEqual(len(parser.projects), len(parser.roll))
 
 
 if __name__ == '__main__':

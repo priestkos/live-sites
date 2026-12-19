@@ -14,14 +14,20 @@ def parse():
 
 
 class ProjectsTest(unittest.TestCase):
-    def test_every_project_has_roll_item_and_shot(self):
+    def test_projects_are_unique_and_carry_no_thumbnails(self):
         parser = parse()
         keys = [p['data-k'] for p in parser.projects]
-        self.assertEqual(sorted(keys), sorted(parser.roll))  # 1:1, the ping callback needs it
-        for k in keys:
-            self.assertEqual(parser.roll.count(k), 1, k)
-            self.assertIn(f'shots/{k}.jpg', parser.images)
-            self.assertTrue((ROOT / 'shots' / f'{k}.jpg').is_file(), k)
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(parser.roll, [])  # the loader roll call is gone; status lives on each project
+        self.assertEqual([i for i in parser.images if i and i.startswith('shots/')], [])
+
+    def test_page_opens_without_a_loader(self):
+        page = (ROOT / 'index.html').read_text(encoding='utf-8')
+        for gone in ('id="intro"', 'id="enter"', 'Open the index', 'class="locked"'):
+            self.assertNotIn(gone, page)
+
+    def test_social_preview_image_exists(self):
+        self.assertTrue((ROOT / 'shots' / 'kosmos.jpg').is_file())
 
     def test_project_data_attrs_valid(self):
         for p in parse().projects:

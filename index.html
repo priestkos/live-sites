@@ -25,43 +25,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{font-family:var(--body);color:var(--ink);background:transparent;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.locked{overflow:hidden}
 a{color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
-
-/* ---------- LOADER ---------- */
-#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding:var(--pad);transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
-#intro.gone{transform:translateY(-101%);pointer-events:none}
-#intro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 60%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 60%,#000 10%,transparent 75%)}
-.brand{position:relative;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.02em;font-size:clamp(56px,11vw,168px)}
-.brand small{display:block;font-weight:600;font-size:.2em;letter-spacing:.04em;margin-top:.5em;color:var(--mute)}
-.intro-mid{position:relative;display:flex;align-items:center}
-.enter{font-family:var(--display);font-weight:600;font-size:clamp(18px,2vw,26px);letter-spacing:.14em;text-transform:uppercase;background:none;border:0;color:var(--ink);padding:14px 0;border-bottom:2px solid var(--ink);cursor:pointer;opacity:.25;pointer-events:none;transition:opacity .5s,letter-spacing .4s,color .3s,border-color .3s}
-.enter.ready{opacity:1;pointer-events:auto}
-.enter.ready:hover{letter-spacing:.22em;color:var(--accent);border-color:var(--accent)}
-.enter:active{transform:translateY(1px)}
-.intro-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.tag{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:var(--mute)}
-.tag ol{list-style:none;margin-top:14px;display:grid;gap:4px;font-size:12px;letter-spacing:.1em}
-.tag li{display:flex;gap:10px;align-items:center;transition:color .3s}
-.tag li::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--mute);transition:background .3s,border-color .3s}
-.tag li.up{color:var(--ink)}
-.tag li.up::before{background:var(--ok);border-color:var(--ok)}
-.tag li.down{color:var(--bad)}
-.tag li.down::before{background:var(--bad);border-color:var(--bad)}
-.tag li span{margin-left:auto;padding-left:18px;font-variant-numeric:tabular-nums;color:var(--mute)}
-.hud{width:min(380px,56vw);border:1px solid var(--ink);border-radius:22px;padding:14px;background:rgba(11,12,14,.7);display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.hud svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
-.hud svg .pl{transition:stroke .3s,fill .3s}
-.hud svg .pl.up{stroke:#4cc9ff;fill:rgba(76,201,255,.12)}
-.hud b{color:var(--accent);font-weight:600}
-.hud .meta{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.hud .count{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:8px}
-#pct{font-weight:800;font-size:clamp(56px,8vw,96px);line-height:.8;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.barcode{height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px)}
 
 /* ---------- SITE ---------- */
 header.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference;color:#fff;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
@@ -96,15 +64,15 @@ body.in .hero h1 span i{transform:none}
 .marquee em{font-style:normal;color:var(--accent);margin:0 1.2ch}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-.work-head{padding:clamp(80px,12vw,180px) var(--pad) 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.work-head{padding:clamp(56px,7vw,110px) var(--pad) 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .work-head h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,104px);line-height:.9;letter-spacing:-.02em}
 .work-head span{font-family:var(--display);letter-spacing:.14em;color:var(--mute);text-transform:uppercase;font-size:13px}
 
-.project{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:clamp(24px,5vw,96px);padding:clamp(48px,8vw,120px) var(--pad);border-top:1px solid var(--line);scroll-margin-top:40px}
-.rail{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:22px}
-.rail .num{font-family:var(--display);font-weight:800;font-size:clamp(88px,12vw,190px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .5s}
+.project{display:grid;grid-template-columns:minmax(220px,.7fr) 2fr;gap:clamp(20px,4vw,64px);padding:clamp(26px,3.2vw,44px) var(--pad);border-top:1px solid var(--line);scroll-margin-top:40px}
+.rail{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.rail .num{font-family:var(--display);font-weight:800;font-size:clamp(52px,6vw,92px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .5s}
 .project:hover .num,.project.cur .num{color:var(--ink)}
-.rail dl{display:grid;gap:14px;font-size:14px}
+.rail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:13px;line-height:1.45}
 .rail dt{font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .rail dd{margin-top:2px;font-variant-numeric:tabular-nums}
 .state{display:inline-flex;align-items:center;gap:8px}
@@ -114,28 +82,21 @@ body.in .hero h1 span i{transform:none}
 .state.down::before{background:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips li{list-style:none;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px}
-.body h3{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,112px);line-height:.9;letter-spacing:-.03em;margin-bottom:.35em}
-.body .lede{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.4vw,34px);line-height:1.2;max-width:26ch;margin-bottom:28px;color:var(--accent)}
-.body p{max-width:62ch;margin-bottom:1.1em;color:#d3d5d7;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
+.body h3{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.2vw,64px);line-height:.92;letter-spacing:-.03em;margin-bottom:.25em}
+.body .lede{font-family:var(--display);font-weight:500;font-size:clamp(18px,1.7vw,24px);line-height:1.25;max-width:40ch;margin-bottom:14px;color:var(--accent)}
+.body p{max-width:70ch;margin-bottom:.75em;color:#d3d5d7;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
 .body p strong{color:var(--ink);font-weight:700}
-.body .sub{font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:2.2em 0 .8em}
-.inside{display:flex;flex-wrap:wrap;gap:8px;max-width:62ch}
-.inside a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;text-decoration:none;transition:border-color .25s,color .25s,background .25s}
+.body .sub{font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:1.2em 0 .6em}
+.inside{display:flex;flex-wrap:wrap;gap:6px;max-width:70ch}
+.inside a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;text-decoration:none;transition:border-color .25s,color .25s,background .25s}
 .inside a:hover,.inside a:focus-visible{border-color:var(--accent);color:var(--accent)}
-.inside span{border:1px dashed var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mute)}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.visit{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;font-family:var(--display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:14px;transition:background .3s,color .3s,gap .3s,border-color .3s}
+.inside span{border:1px dashed var(--line);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.visit{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;font-family:var(--display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:14px;transition:background .3s,color .3s,gap .3s,border-color .3s}
 .visit:hover,.visit:focus-visible{background:var(--ink);color:var(--bg);gap:20px}
 .visit:active{transform:scale(.98)}
 .visit.alt{border-color:var(--line);color:var(--mute)}
 .visit.alt:hover,.visit.alt:focus-visible{background:transparent;color:var(--ink);border-color:var(--ink)}
-.fig{margin:0 0 40px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#111316}
-.fig a{display:block;aspect-ratio:16/10;overflow:hidden}
-.fig img{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.001);transition:transform 1.2s var(--ease),filter .6s}
-.fig a:hover img,.fig a:focus-visible img{transform:scale(1.035)}
-.fig figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.fig figcaption b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fig figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reveal{transform:translateY(32px);transition:transform .9s var(--ease)}
 .reveal.on{transform:none}
 
@@ -190,11 +151,9 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   .project{grid-template-columns:minmax(0,1fr)}
   .body{min-width:0}
   .rail{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:24px}
-  .rail .num{font-size:96px}
+  .rail .num{font-size:56px}
   .rail dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;flex:1 1 260px}
   header.top nav{gap:16px}
-  .intro-foot{flex-direction:column;align-items:stretch}
-  .hud{width:100%}
 }
 @media (max-width:420px){
   .rail dl{flex-basis:100%}
@@ -202,7 +161,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   header.top{font-size:12px;letter-spacing:.1em}
   header.top nav{gap:12px}
   .hero h1 span:nth-child(2) i{-webkit-text-stroke-width:1.5px}
-  .fig figcaption{font-size:11px;letter-spacing:.08em}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -211,42 +169,9 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
 }
 </style>
 </head>
-<body class="locked">
+<body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="progress"></div>
-
-<!-- LOADER: the counter is the real roll-call of the sites -->
-<section id="intro" aria-label="Checking the live sites">
-  <div class="brand">Priest<br>Kos<small>Live sites</small></div>
-  <div class="intro-mid">
-    <button class="enter" id="enter" type="button" disabled>Open the index</button>
-  </div>
-  <div class="intro-foot">
-    <div class="tag"><span>↘ Roll call &nbsp;/&nbsp; <span id="status" role="status">Checking</span></span>
-      <ol id="roll">
-        <li data-k="awesome-free-llm-apis">Free LLM APIs<span>…</span></li>
-        <li data-k="kosmos">K'os Mos<span>…</span></li>
-        <li data-k="free-models-hub">Free Models Hub<span>…</span></li>
-        <li data-k="tiny-apps-perforated">Tiny Apps<span>…</span></li>
-        <li data-k="cool-tech">Cool Tech<span>…</span></li>
-      </ol>
-    </div>
-    <div class="hud" aria-hidden="true">
-      <svg viewBox="0 0 160 110" fill="none" stroke="#f1f2f0" stroke-width=".8">
-        <g opacity=".35"><path d="M0 22H160M0 44H160M0 66H160M0 88H160M32 0V110M64 0V110M96 0V110M128 0V110"/></g>
-        <g id="plates"></g>
-        <text x="8" y="104" fill="#8b8f94" stroke="none" font-size="6" font-family="League Spartan,sans-serif" letter-spacing=".6">.HTML / SITES-05</text>
-      </svg>
-      <div class="meta">
-        <span>Host // <b>GitHub + Cloudflare + grok.me</b></span>
-        <span>Account <b>priestkos</b></span>
-        <span><b id="upc">0</b> of 5 answering</span>
-        <div class="barcode"></div>
-      </div>
-      <div class="count"><span>kosmos14.date<br>© 2026</span><div id="pct">0</div></div>
-    </div>
-  </div>
-</section>
 
 <header class="top">
   <a href="#top">Priestkos</a>
@@ -286,7 +211,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       </dl>
     </div>
     <div class="body reveal">
-      <figure class="fig"><a href="https://freeapis.kosmos14.date/" tabindex="-1" aria-hidden="true"><img src="shots/awesome-free-llm-apis.jpg" width="1424" height="890" alt="Awesome Free LLM APIs: a narrow column of collapsible provider cards under a purple title" loading="eager" fetchpriority="low"></a><figcaption><span>freeapis.kosmos14.date</span><b data-f="ms">—</b></figcaption></figure>
       <h3>Free LLM APIs</h3>
       <p class="lede">Every LLM API with a free tier that stays free</p>
       <p>A directory of LLM APIs with permanent free tiers for text inference. Every provider is a collapsible card, each base URL copies in one click, and every link goes straight to that provider's API key page. All endpoints are OpenAI SDK-compatible unless a card says otherwise.</p>
@@ -311,7 +235,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       </dl>
     </div>
     <div class="body reveal">
-      <figure class="fig"><a href="https://www.kosmos14.date/" tabindex="-1" aria-hidden="true"><img src="shots/kosmos.jpg" width="1424" height="890" alt="K'os Mos character page: the name set large in white and gold over a dark field with a red call to action" loading="eager" fetchpriority="low"></a><figcaption><span>www.kosmos14.date</span><b data-f="ms">—</b></figcaption></figure>
       <h3>K'os Mos</h3>
       <p class="lede">The Crimson Kitsune, a bard and mercenary</p>
       <p>The character page for K'os Mos in Final Fantasy XIV: courtesan, mercenary and bard, whose melodies carry as easily through chaotic frontlines as through dim, silk-draped parlours. She plays on <strong>Balmung and Tonberry</strong>, and the page says how to find her in game.</p>
@@ -336,7 +259,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       </dl>
     </div>
     <div class="body reveal">
-      <figure class="fig"><a href="https://freemodels.kosmos14.date/" tabindex="-1" aria-hidden="true"><img src="shots/free-models-hub.jpg" width="1424" height="890" alt="Free Models Hub: the headline 'Four catalogs, zero cost' in white and orange above the catalog cards" loading="eager" fetchpriority="low"></a><figcaption><span>freemodels.kosmos14.date</span><b data-f="ms">—</b></figcaption></figure>
       <h3>Free Models Hub</h3>
       <p class="lede">Four catalogs of free models, zero cost</p>
       <p>One hub for four free-model catalogs: <strong>OpenRouter, OpenCode, Nous Portal and Command Code</strong>. Every model listed is priced at $0, the catalogs are refreshed daily, and the stealth models being served right now get a page of their own.</p>
@@ -361,7 +283,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       </dl>
     </div>
     <div class="body reveal">
-      <figure class="fig"><a href="https://stamp.kosmos14.date/" tabindex="-1" aria-hidden="true"><img src="shots/tiny-apps-perforated.jpg" width="1424" height="890" alt="Tiny Apps, Perforated: a gold serif title on a dark cross-hatched field above the shelf buttons and a row of perforated stamps with red postmarks" loading="eager" fetchpriority="low"></a><figcaption><span>stamp.kosmos14.date</span><b data-f="ms">—</b></figcaption></figure>
       <h3>Tiny Apps, Perforated</h3>
       <p class="lede">A stamp album of 59 small grok.me apps</p>
       <p>Every Grok app pressed onto a perforated stamp, filed in eight sets: <strong>games, instruments, physics and flocks, mathematics, charts and atlases, desk tools, drawing and showcases</strong>. Lift a stamp from the album to read its plaque, then post yourself to the app.</p>
@@ -385,7 +306,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       </dl>
     </div>
     <div class="body reveal">
-      <figure class="fig"><a href="https://priestkos-cool-tech.pages.dev/" tabindex="-1" aria-hidden="true"><img src="shots/cool-tech.jpg" width="1280" height="657" alt="Cool Tech Playgrounds index listing browser-based demos" loading="eager" fetchpriority="low"></a><figcaption><span>priestkos-cool-tech.pages.dev</span><b data-f="ms">—</b></figcaption></figure>
       <h3>Cool Tech Playgrounds</h3>
       <p class="lede">26 browser-based demos in one collection</p>
       <p>Explore creative tools, diagrams, visual experiments and other small browser-based playgrounds. Some use public feeds, embedded editors or browser graphics APIs.</p>
@@ -398,11 +318,11 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
 
   <!-- GROK APPS: small single-page apps built with GrokRemix, hosted on grok.me -->
   <section class="apps" id="apps" aria-labelledby="apps-h">
-    <div class="work-head"><h2 id="apps-h">Grok<br>apps</h2><span>61 apps / grok.me / built with GrokRemix</span></div>
+    <div class="work-head"><h2 id="apps-h">Grok<br>apps</h2><span>60 apps / grok.me / built with GrokRemix</span></div>
     <div class="apps-bar">
       <p class="apps-say">Small single-page things, each on its own <b>grok.me</b> address: instruments, games, maths toys, desk tools and a few pages. Pick a shelf, or take the whole run.</p>
       <div class="filters" role="group" aria-label="Filter apps by kind">
-        <button type="button" data-kind="all" aria-pressed="true">All <span>61</span></button><button type="button" data-kind="tools" aria-pressed="false">Tools <span>14</span></button><button type="button" data-kind="maths" aria-pressed="false">Maths &amp; physics <span>11</span></button><button type="button" data-kind="visuals" aria-pressed="false">Visuals <span>9</span></button><button type="button" data-kind="games" aria-pressed="false">Games <span>10</span></button><button type="button" data-kind="sound" aria-pressed="false">Sound <span>6</span></button><button type="button" data-kind="data" aria-pressed="false">Data <span>5</span></button><button type="button" data-kind="pages" aria-pressed="false">Pages <span>6</span></button>
+        <button type="button" data-kind="all" aria-pressed="true">All <span>60</span></button><button type="button" data-kind="tools" aria-pressed="false">Tools <span>14</span></button><button type="button" data-kind="maths" aria-pressed="false">Maths &amp; physics <span>11</span></button><button type="button" data-kind="visuals" aria-pressed="false">Visuals <span>9</span></button><button type="button" data-kind="games" aria-pressed="false">Games <span>10</span></button><button type="button" data-kind="sound" aria-pressed="false">Sound <span>6</span></button><button type="button" data-kind="data" aria-pressed="false">Data <span>5</span></button><button type="button" data-kind="pages" aria-pressed="false">Pages <span>5</span></button>
       </div>
       <p class="sr" id="apps-live" role="status" aria-live="polite"></p>
     </div>
@@ -455,19 +375,18 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       <li data-kind="pages"><a href="https://opal-flame-timber-clover.grok.me/"><span class="an">46</span><span class="at"><b>Lantern Yard</b> <small>12 December, Kowdiar</small></span><span class="ad">One night of talks, a long supper table, and live sound under paper lanterns. Kowdiar, 12 December 2026.</span><span class="ak">Pages</span><span class="ah">opal-flame-timber-clover.grok.me<i aria-hidden="true">↗</i></span></a></li>
       <li data-kind="tools"><a href="https://cabin-grove-garden-kind.grok.me/"><span class="an">47</span><span class="at"><b>Daymark</b></span><span class="ad">A quiet daybook for habits: daily check-offs, a streak calendar, and completion stats.</span><span class="ak">Tools</span><span class="ah">cabin-grove-garden-kind.grok.me<i aria-hidden="true">↗</i></span></a></li>
       <li data-kind="pages"><a href="https://kos.grok.me/link-in-bio.html"><span class="an">48</span><span class="at"><b>K&#x27;os Mos</b></span><span class="ad">A personal page with a short list of links.</span><span class="ak">Pages</span><span class="ah">kos.grok.me/link-in-bio<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="pages"><a href="https://bold-jolly-zest-crystal.grok.me/"><span class="an">49</span><span class="at"><b>Studio index</b></span><span class="ad">A studio index by K’os Mos: instruments, small games, and objects, set in ink on paper.</span><span class="ak">Pages</span><span class="ah">bold-jolly-zest-crystal.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="pages"><a href="https://spark-flame-zinc-beam.grok.me/"><span class="an">50</span><span class="at"><b>Kiln</b></span><span class="ad">A billing desk for usage-based software, from metering to invoices.</span><span class="ak">Pages</span><span class="ah">spark-flame-zinc-beam.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="games"><a href="https://daisy-pilot-horizon-bay.grok.me/"><span class="an">51</span><span class="at"><b>Cinderwake</b></span><span class="ad">A top-down night sortie with enemy waves, power-ups and a wake log.</span><span class="ak">Games</span><span class="ah">daisy-pilot-horizon-bay.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="games"><a href="https://lotus-comet-cap-fair.grok.me/"><span class="an">52</span><span class="at"><b>Ashrail</b></span><span class="ad">An endless night-rail runner. Jump, slide and chain a combo.</span><span class="ak">Games</span><span class="ah">lotus-comet-cap-fair.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="games"><a href="https://quiet-quartz-amber-willow.grok.me/"><span class="an">53</span><span class="at"><b>Saltspine</b></span><span class="ad">A dusk cliff platformer. Run, double-jump and reach the flag.</span><span class="ak">Games</span><span class="ah">quiet-quartz-amber-willow.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="sound"><a href="https://earth-cherry-sage-reef.grok.me/"><span class="an">54</span><span class="at"><b>Aether</b></span><span class="ad">A mouse and touch theremin. Pitch follows left and right, volume follows up and down.</span><span class="ak">Sound</span><span class="ah">earth-cherry-sage-reef.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="tools"><a href="https://blend-spark-prism-stone.grok.me/"><span class="an">55</span><span class="at"><b>Quire</b></span><span class="ad">A quiet notebook for markdown notes, kept in this browser.</span><span class="ak">Tools</span><span class="ah">blend-spark-prism-stone.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="maths"><a href="https://clear-zenith-leaf-quiet.grok.me/"><span class="an">56</span><span class="at"><b>Apsis</b></span><span class="ad">Fling planets and watch them orbit, slingshot and collide.</span><span class="ak">Maths &amp; physics</span><span class="ah">clear-zenith-leaf-quiet.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="games"><a href="https://gold-charm-wolf-sapphire.grok.me/"><span class="an">57</span><span class="at"><b>Hearthmaze</b></span><span class="ad">A sunlit first-person hedge maze. Find the cream gate.</span><span class="ak">Games</span><span class="ah">gold-charm-wolf-sapphire.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="tools"><a href="https://eagle-zenith-sand-ruby.grok.me/"><span class="an">58</span><span class="at"><b>Daymark</b></span><span class="ad">A quiet daily ledger for habits, streaks and the month at a glance.</span><span class="ak">Tools</span><span class="ah">eagle-zenith-sand-ruby.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="maths"><a href="https://otter-green-daisy-arrow.grok.me/"><span class="an">59</span><span class="at"><b>Ecliptic</b></span><span class="ad">A quiet orrery. Pause the clock, change its tempo and fly the camera to any world.</span><span class="ak">Maths &amp; physics</span><span class="ah">otter-green-daisy-arrow.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="visuals"><a href="https://raven-fleet-hazel-eagle.grok.me/"><span class="an">60</span><span class="at"><b>Prismwell</b></span><span class="ad">A pocket kaleidoscope. Drag in the glass to mirror every stroke.</span><span class="ak">Visuals</span><span class="ah">raven-fleet-hazel-eagle.grok.me<i aria-hidden="true">↗</i></span></a></li>
-      <li data-kind="pages"><a href="https://storm-gold-trail-winter.grok.me/"><span class="an">61</span><span class="at"><b>Lantern Yard</b> <small>19 December, Kowdiar</small></span><span class="ad">Talks, supper and live sound in Kowdiar on 19 December 2026.</span><span class="ak">Pages</span><span class="ah">storm-gold-trail-winter.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="pages"><a href="https://spark-flame-zinc-beam.grok.me/"><span class="an">49</span><span class="at"><b>Kiln</b></span><span class="ad">A billing desk for usage-based software, from metering to invoices.</span><span class="ak">Pages</span><span class="ah">spark-flame-zinc-beam.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="games"><a href="https://daisy-pilot-horizon-bay.grok.me/"><span class="an">50</span><span class="at"><b>Cinderwake</b></span><span class="ad">A top-down night sortie with enemy waves, power-ups and a wake log.</span><span class="ak">Games</span><span class="ah">daisy-pilot-horizon-bay.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="games"><a href="https://lotus-comet-cap-fair.grok.me/"><span class="an">51</span><span class="at"><b>Ashrail</b></span><span class="ad">An endless night-rail runner. Jump, slide and chain a combo.</span><span class="ak">Games</span><span class="ah">lotus-comet-cap-fair.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="games"><a href="https://quiet-quartz-amber-willow.grok.me/"><span class="an">52</span><span class="at"><b>Saltspine</b></span><span class="ad">A dusk cliff platformer. Run, double-jump and reach the flag.</span><span class="ak">Games</span><span class="ah">quiet-quartz-amber-willow.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="sound"><a href="https://earth-cherry-sage-reef.grok.me/"><span class="an">53</span><span class="at"><b>Aether</b></span><span class="ad">A mouse and touch theremin. Pitch follows left and right, volume follows up and down.</span><span class="ak">Sound</span><span class="ah">earth-cherry-sage-reef.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="tools"><a href="https://blend-spark-prism-stone.grok.me/"><span class="an">54</span><span class="at"><b>Quire</b></span><span class="ad">A quiet notebook for markdown notes, kept in this browser.</span><span class="ak">Tools</span><span class="ah">blend-spark-prism-stone.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="maths"><a href="https://clear-zenith-leaf-quiet.grok.me/"><span class="an">55</span><span class="at"><b>Apsis</b></span><span class="ad">Fling planets and watch them orbit, slingshot and collide.</span><span class="ak">Maths &amp; physics</span><span class="ah">clear-zenith-leaf-quiet.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="games"><a href="https://gold-charm-wolf-sapphire.grok.me/"><span class="an">56</span><span class="at"><b>Hearthmaze</b></span><span class="ad">A sunlit first-person hedge maze. Find the cream gate.</span><span class="ak">Games</span><span class="ah">gold-charm-wolf-sapphire.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="tools"><a href="https://eagle-zenith-sand-ruby.grok.me/"><span class="an">57</span><span class="at"><b>Daymark</b></span><span class="ad">A quiet daily ledger for habits, streaks and the month at a glance.</span><span class="ak">Tools</span><span class="ah">eagle-zenith-sand-ruby.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="maths"><a href="https://otter-green-daisy-arrow.grok.me/"><span class="an">58</span><span class="at"><b>Ecliptic</b></span><span class="ad">A quiet orrery. Pause the clock, change its tempo and fly the camera to any world.</span><span class="ak">Maths &amp; physics</span><span class="ah">otter-green-daisy-arrow.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="visuals"><a href="https://raven-fleet-hazel-eagle.grok.me/"><span class="an">59</span><span class="at"><b>Prismwell</b></span><span class="ad">A pocket kaleidoscope. Drag in the glass to mirror every stroke.</span><span class="ak">Visuals</span><span class="ah">raven-fleet-hazel-eagle.grok.me<i aria-hidden="true">↗</i></span></a></li>
+      <li data-kind="pages"><a href="https://storm-gold-trail-winter.grok.me/"><span class="an">60</span><span class="at"><b>Lantern Yard</b> <small>19 December, Kowdiar</small></span><span class="ad">Talks, supper and live sound in Kowdiar on 19 December 2026.</span><span class="ak">Pages</span><span class="ah">storm-gold-trail-winter.grok.me<i aria-hidden="true">↗</i></span></a></li>
     </ol>
   </section>
 </main>
@@ -477,7 +396,7 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   <a class="big" href="https://github.com/priestkos">github.com/<br>priestkos</a>
   <div class="foot-row">
     <span>Priestkos — 2026 &nbsp; Published with GitHub Pages, Cloudflare Pages and grok.me</span>
-    <nav aria-label="All live sites"><a href="https://freeapis.kosmos14.date/">Free LLM APIs</a><a href="https://www.kosmos14.date/">K'os Mos</a><a href="https://freemodels.kosmos14.date/">Free Models Hub</a><a href="https://stamp.kosmos14.date/">Tiny Apps, Perforated</a><a href="https://priestkos-cool-tech.pages.dev/">Cool Tech</a><a href="#apps">61 Grok apps</a></nav>
+    <nav aria-label="All live sites"><a href="https://freeapis.kosmos14.date/">Free LLM APIs</a><a href="https://www.kosmos14.date/">K'os Mos</a><a href="https://freemodels.kosmos14.date/">Free Models Hub</a><a href="https://stamp.kosmos14.date/">Tiny Apps, Perforated</a><a href="https://priestkos-cool-tech.pages.dev/">Cool Tech</a><a href="#apps">60 Grok apps</a></nav>
   </div>
 </footer>
 
@@ -487,16 +406,6 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const projects = $$('.project');
   const N = projects.length;
-
-  /* HUD: one isometric plate per site, one per site */
-  const plates = $('#plates');
-  let ps = '';
-  for (let i = 0; i < N; i++) {
-    const y = 84 - i * (70 / Math.max(1, N - 1)); // spread N plates over the 110-high viewBox
-    ps += `<path class="pl" data-i="${i}" d="M80 ${y - 14} 116 ${y} 80 ${y + 14} 44 ${y}Z"/>`;
-  }
-  plates.innerHTML = ps;
-  const plateEls = $$('.pl', plates);
 
   /* relative time */
   const rel = iso => {
@@ -519,9 +428,8 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
       paintPush(); paintPulse();
     }).catch(() => {});
 
-  /* roll call: ping every site; the loader counter is the real progress */
+  /* roll call: ping every site; each project's status and the hero pulse show the result */
   let done = 0, up = 0, unknown = 0;
-  const status = $('#status'), upc = $('#upc');
   const pulse = $('#pulse'), pulseText = $('#pulseText');
   function paintPulse() {
     if (done < N) return;
@@ -541,54 +449,15 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
   projects.forEach((p, i) => {
     ping(p.dataset.url).then(result => {
       done++; if (result.state === 'up') up++; if (result.state === 'unknown') unknown++;
-      const li = $(`#roll li[data-k="${p.dataset.k}"]`), st = $('[data-f=state]', p), cap = $('[data-f=ms]', p);
-      li.classList.add(result.state);
-      $('span', li).textContent = result.state === 'up' ? result.ms + ' ms' : result.state === 'down' ? `HTTP ${result.status}` : 'unknown';
+      const st = $('[data-f=state]', p);
       st.className = 'state ' + result.state;
       st.textContent = result.state === 'up' ? `Live, ${result.ms} ms` : result.state === 'down' ? `HTTP ${result.status}` : 'Status unknown';
-      cap.textContent = result.state === 'up' ? `Live · ${result.ms} ms` : result.state === 'down' ? `HTTP ${result.status}` : 'Status unknown';
-      if (result.state === 'up') plateEls[i].classList.add('up');
-      upc.textContent = up;
-      status.textContent = done < N ? `Checked ${done} of ${N}` : `${up} of ${N} answering · ${unknown} unknown`;
       paintPulse();
     });
   });
 
-  /* loader */
-  const pct = $('#pct'), btn = $('#enter'), intro = $('#intro');
-  let v = 0, entered = false;
-  const enter = instant => {
-    if (entered) return; entered = true;
-    try { sessionStorage.setItem('ls-in', '1'); } catch {}
-    document.body.classList.remove('locked');
-    if (instant) { intro.style.display = 'none'; document.body.classList.add('in'); return; }
-    intro.classList.add('gone');
-    setTimeout(() => document.body.classList.add('in'), 500);
-    setTimeout(() => { intro.style.display = 'none'; }, 1200);
-  };
-  let seen = false; try { seen = sessionStorage.getItem('ls-in') === '1'; } catch {}
-  if (seen || location.hash) enter(true);
-  /* time-based easing, so a throttled timer only makes the count jump, never stall */
-  const t0 = performance.now();
-  let last = t0, doneAt = 0;
-  const tick = () => {
-    if (entered && intro.style.display === 'none') return;
-    const now = performance.now(), dt = now - last; last = now;
-    if (done >= N && !doneAt) doneAt = now;
-    const target = done >= N ? 100 : Math.min(96, (done / N) * 100 + Math.min(12, (now - t0) / 120));
-    v = reduce || (doneAt && now - doneAt > 700) ? target : v + (target - v) * (1 - Math.exp(-dt / 140));
-    pct.textContent = Math.floor(v);
-    if (done >= N && v >= 99.5) {
-      pct.textContent = 100; btn.disabled = false; btn.classList.add('ready');
-      if (!entered) btn.focus({ preventScroll: true });
-      return;
-    }
-    setTimeout(tick, 28);
-  };
-  tick();
-  /* never trap anyone behind a slow network: the door opens after 9s whatever the roll call says */
-  setTimeout(() => { btn.disabled = false; btn.classList.add('ready'); }, 9000);
-  btn.addEventListener('click', () => enter(false));
+  /* no loader: the page opens on the main page; the hero title still rises in */
+  setTimeout(() => document.body.classList.add('in'), 60);  // a timer, not rAF: rAF never fires in a background tab
 
   /* grok apps: filter by kind */
   const applist = $('#applist'), appLive = $('#apps-live'), fbtns = $$('.filters button');
