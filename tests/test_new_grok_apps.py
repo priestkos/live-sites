@@ -58,6 +58,12 @@ class GrokAppsTest(unittest.TestCase):
         counts['all'] = len(parser.items)
         self.assertEqual(parser.counts, counts)
 
+    def test_footer_app_count_matches_list(self):
+        page = (Path(__file__).resolve().parents[1] / 'index.html').read_text(encoding='utf-8')
+        parser = AppsParser()
+        parser.feed(page)
+        self.assertIn(f'<a href="#apps">{len(parser.items)} Grok apps</a>', page)
+
 
 if __name__ == '__main__':
     unittest.main()
