@@ -27,9 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHROMIUM = next((shutil.which(b) for b in ('chromium', 'chromium-browser', 'google-chrome') if shutil.which(b)), None)
 
-# one scenario per project, in page order (10 projects)
-SCENARIOS = ['ok-cors', 'err-cors', 'missing-cors', 'ok-nocors', 'err-nocors',
-             'refused', 'hang', 'ok-cors', 'err-nocors', 'refused']
+# one scenario per project, in page order (6 projects)
+SCENARIOS = ['ok-cors', 'err-cors', 'missing-cors', 'ok-nocors', 'refused', 'hang']
 EXPECT = {'ok-cors': 'up', 'err-cors': 'down', 'missing-cors': 'down', 'ok-nocors': 'unknown',
           'err-nocors': 'unknown', 'refused': 'unknown', 'hang': 'unknown'}
 
