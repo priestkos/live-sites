@@ -12,6 +12,7 @@ out each case the check has to tell apart:
   refused      nothing listening on the port         -> unknown, never an outage
   hang         no reply until the 8 s abort          -> unknown, never an outage
 """
+import os
 import re
 import shutil
 import socket
@@ -25,10 +26,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHROMIUM = next((shutil.which(b) for b in ('chromium', 'chromium-browser', 'google-chrome') if shutil.which(b)), None)
+CHROMIUM = os.environ.get("CHROME_PATH") or next((shutil.which(b) for b in ('chromium', 'chromium-browser', 'google-chrome') if shutil.which(b)), None)
 
-# one scenario per project, in page order (5 projects)
-SCENARIOS = ['ok-cors', 'err-cors', 'ok-nocors', 'refused', 'hang']
 EXPECT = {'ok-cors': 'up', 'err-cors': 'down', 'missing-cors': 'down', 'ok-nocors': 'unknown',
           'err-nocors': 'unknown', 'refused': 'unknown', 'hang': 'unknown'}
 
@@ -47,7 +46,7 @@ class SiteHandler(Quiet):
         status = {'ok-cors': 200, 'err-cors': 500, 'missing-cors': 404,
                   'ok-nocors': 200, 'err-nocors': 500}.get(name, 404)
         self.send_response(status)
-        if name.endswith('-cors') and not name.endswith('nocors'):
+        if name.endswith('-cors'):
             self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Content-Type', 'text/plain')
         self.send_header('Content-Length', '2')
@@ -75,27 +74,22 @@ class StateParser(HTMLParser):
 
     def __init__(self):
         super().__init__()
-        self.states, self.text = [], {}
+        self.states = []
         self._cur = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get('data-f') == 'state':
             self.states.append({'cls': (a.get('class') or '').split(), 'text': ''})
-            self._cur = ('state', self.states[-1])
+            self._cur = self.states[-1]
 
     def handle_endtag(self, tag):
         if self._cur and tag in ('span', 'b', 'p', 'div', 'dd'):
             self._cur = None
 
     def handle_data(self, data):
-        if not self._cur:
-            return
-        kind, ref = self._cur
-        if kind == 'id':
-            self.text[ref] += data
-        else:
-            ref['text'] += data
+        if self._cur:
+            self._cur['text'] += data
 
 
 @unittest.skipUnless(CHROMIUM, 'chromium not available')
@@ -107,26 +101,27 @@ class HealthCheckBrowserTest(unittest.TestCase):
         refused = closed_port()
         base = f'http://127.0.0.1:{sites.server_address[1]}/'
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        urls = iter(SCENARIOS)
-
-        def swap(m):
-            s = next(urls)
-            url = f'http://127.0.0.1:{refused}/' if s == 'refused' else base + s
-            return f'data-url="{url}"'
-
-        html, n = re.subn(r'data-url="[^"]*"', swap, html)
-        assert n == len(SCENARIOS), n
+        # Use the real project markup once per response, regardless of listing size.
+        article = re.compile(r'<article class="project".*?</article>', re.S)
+        template = article.search(html).group()
+        cases = []
+        for name in EXPECT:
+            url = f'http://127.0.0.1:{refused}/' if name == 'refused' else base + name
+            case = re.sub(r'data-url="[^"]*"', f'data-url="{url}"', template)
+            cases.append(re.sub(r' id="[^"]*"', f' id="{name}"', case, count=1))
+        html = article.sub('', html).replace('</main>', ''.join(cases) + '</main>')
+        html = html.replace('https://api.github.com/', base)
         (cls.tmp / 'index.html').write_text(html, encoding='utf-8')
         page = serve(partial(Quiet, directory=str(cls.tmp)))
         cls.servers = [sites, page]
         out = subprocess.run(
-            [CHROMIUM, '--headless', '--no-sandbox', '--disable-gpu', '--no-first-run',
+            [CHROMIUM, '--headless', '--disable-background-networking', '--no-proxy-server', '--disable-gpu', '--no-first-run',
              f'--user-data-dir={cls.tmp / "profile"}',
              # resolve external hosts (fonts, GitHub API) to nowhere so only local servers answer
              '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
              '--virtual-time-budget=20000', '--dump-dom',
              f'http://127.0.0.1:{page.server_address[1]}/index.html'],
-            capture_output=True, text=True, timeout=120)
+            capture_output=True, encoding="utf-8", timeout=120)
         if out.returncode != 0:
             raise RuntimeError(f'Chromium exited {out.returncode}: {out.stderr[-2000:]}')
         cls.dom = out.stdout
@@ -137,13 +132,14 @@ class HealthCheckBrowserTest(unittest.TestCase):
     def tearDownClass(cls):
         for s in cls.servers:
             s.shutdown()
+            s.server_close()
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def test_dom_was_dumped(self):
-        self.assertEqual(len(self.parsed.states), len(SCENARIOS))
+        self.assertEqual(len(self.parsed.states), len(EXPECT))
 
     def test_each_case_is_classified_by_what_the_browser_can_actually_see(self):
-        for scen, st in zip(SCENARIOS, self.parsed.states):
+        for scen, st in zip(EXPECT, self.parsed.states):
             want = EXPECT[scen]
             with self.subTest(scenario=scen):
                 self.assertIn(want, st['cls'])
@@ -163,7 +159,7 @@ class HealthCheckBrowserTest(unittest.TestCase):
 
     def test_only_confirmed_sites_read_live(self):
         live = sum(st['text'].startswith('Live, ') for st in self.parsed.states)
-        self.assertEqual(live, SCENARIOS.count('ok-cors'))
+        self.assertEqual(live, list(EXPECT.values()).count('up'))
 
 
 if __name__ == '__main__':
