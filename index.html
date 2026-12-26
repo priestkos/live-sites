@@ -429,7 +429,11 @@ footer .big:hover,footer .big:focus-visible{color:var(--accent)}
     projects.forEach((p, i) => { const r = p.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) c = i; });
     if (c !== cur) { projects.forEach((p, i) => p.classList.toggle('cur', i === c)); cur = c; }
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  // Filtering and font loading can change the page height without scrolling.
+  new ResizeObserver(onScroll).observe(document.body);
+  onScroll();
 
   /* background: grid + a wireframe stack of plates, one per site; the site you are reading lights up */
   const cv = $('#bg'), cx = cv.getContext('2d');
