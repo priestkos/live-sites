@@ -18,7 +18,18 @@ async function check(browser, javaScriptEnabled) {
   const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 1280, height: 800 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/*', route => route.request().url().startsWith('file:') ? route.continue() : route.abort());
+  let lookups = 0;
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.protocol === 'file:') return route.continue();
+    if (url.hostname !== 'api.github.com') return route.abort();
+    lookups++;
+    if (lookups > 1) return route.abort();
+    return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: [
+      { name: 'kosmos', pushed_at: '2026-01-01T12:00:00Z' },
+      { name: 'cool-tech', pushed_at: 'invalid' },
+    ] });
+  });
   await page.goto(index);
   await page.evaluate(() => document.fonts.ready);
   if (javaScriptEnabled) await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
@@ -27,7 +38,29 @@ async function check(browser, javaScriptEnabled) {
   const buttons = await page.locator('.filters button:visible').count();
   assert.deepEqual({ clipped, buttons }, { clipped: [false, false], buttons: javaScriptEnabled ? 8 : 0 });
   assert.equal(await page.locator('#applist li:visible').count(), 60);
+  const saved = page.locator('[data-f=push]').filter({ hasText: 'Saved' });
   if (javaScriptEnabled) {
+    assert.equal(await page.locator('.state.unknown + time:visible').count(), 5);
+    assert.equal(await saved.count(), 4);
+    assert.match(await page.locator('#kosmos [data-f=push]').textContent(), /GitHub/);
+    const first = await page.locator('.state + time').first().getAttribute('datetime');
+    assert.ok(Number.isFinite(Date.parse(first)));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    assert.equal(lookups, 1);
+    await page.clock.setFixedTime(new Date(Date.parse(first) + 360000));
+    await page.evaluate(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.waitForFunction(() => [...document.querySelectorAll('[data-f=push]')]
+      .every(el => el.textContent.includes('Saved')), null, { timeout: 3000 });
+    assert.equal(lookups, 2);
+    assert.match(await page.locator('#kosmos [data-f=push]').textContent(), /19 Dec 2026/);
+    await page.locator('.state.unknown + time').last().waitFor();
+    const next = await page.locator('.state + time').first().getAttribute('datetime');
+    assert.equal(Date.parse(next) - Date.parse(first), 360000);
     await page.locator('.filters').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
     await checkProgress(page);
     await page.locator('button[data-kind=tools]').press('Enter');
@@ -39,6 +72,9 @@ async function check(browser, javaScriptEnabled) {
     await page.locator('button[data-kind=all]').click();
     assert.equal(await page.locator('#applist li:visible').count(), 60);
     await checkProgress(page);
+  } else {
+    assert.equal(await saved.count(), 5);
+    assert.equal(lookups, 0);
   }
   assert.deepEqual(errors, []);
   await page.close();
